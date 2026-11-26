@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+*.o
+*.pcap
+*.pcapng
+captures/
+flows/
+screenshots/
+GUIDE.md
+Lab-4.pptx
