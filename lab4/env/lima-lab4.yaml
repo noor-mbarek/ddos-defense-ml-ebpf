@@ -1,0 +1,43 @@
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-amd64.img"
+    arch: "x86_64"
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: "aarch64"
+
+cpus: 4
+memory: "6GiB"
+disk: "40GiB"
+
+mounts:
+  - location: "~"
+    writable: false
+  - location: "/tmp/lima"
+    writable: true
+
+portForwards:
+  - guestPort: 5000
+    hostIP: "127.0.0.1"
+
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y \
+        clang llvm libelf-dev libpcap-dev gcc make m4 pkg-config git \
+        libbpf-dev linux-libc-dev \
+        tcpdump iproute2 ethtool \
+        python3 python3-venv python3-pip \
+        docker.io
+      systemctl enable --now docker
+      apt-get install -y bpftool || apt-get install -y linux-tools-generic || true
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux
+      for u in $(ls /home); do usermod -aG docker "$u" || true; done
+
+message: |
+  VM is up
