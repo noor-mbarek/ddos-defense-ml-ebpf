@@ -1,0 +1,21 @@
+services:
+  nginx:
+    image: nginx:stable
+    container_name: lab4-nginx
+    networks: [lab4net]
+
+  apache:
+    image: httpd:2.4
+    container_name: lab4-apache
+    networks: [lab4net]
+
+  client:
+    image: alpine:3.20
+    container_name: lab4-client
+    command: ["tail", "-f", "/dev/null"]
+    networks: [lab4net]
+
+networks:
+  lab4net:
+    name: lab4net
+    driver: bridge
