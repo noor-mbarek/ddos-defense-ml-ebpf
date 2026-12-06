@@ -1,0 +1,12 @@
+FROM python:3.11-slim-bookworm
+
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        tcpdump libpcap0.8 iproute2 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+WORKDIR /app
+EXPOSE 5000
+CMD ["python", "dashboard/app.py"]
