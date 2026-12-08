@@ -15,7 +15,7 @@ mounts:
     writable: true
 
 portForwards:
-  - guestPort: 5000
+  - guestPort: 8000
     hostIP: "127.0.0.1"
 
 provision:
