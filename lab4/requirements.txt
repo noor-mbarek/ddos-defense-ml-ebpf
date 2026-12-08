@@ -4,5 +4,6 @@ numpy
 joblib
 scapy
 cicflowmeter==0.1.6
+requests
 flask
 psutil
