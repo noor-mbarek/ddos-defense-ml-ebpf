@@ -3,6 +3,6 @@ pandas
 numpy
 joblib
 scapy
-cicflowmeter
+cicflowmeter==0.1.6
 flask
 psutil
