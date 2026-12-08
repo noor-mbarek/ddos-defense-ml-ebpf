@@ -30,7 +30,7 @@ provision:
         libbpf-dev linux-libc-dev \
         tcpdump iproute2 ethtool \
         python3 python3-venv python3-pip \
-        docker.io
+        docker.io docker-compose-v2
       systemctl enable --now docker
       apt-get install -y bpftool || apt-get install -y linux-tools-generic || true
   - mode: system
