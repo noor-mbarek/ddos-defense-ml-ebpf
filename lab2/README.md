@@ -23,6 +23,10 @@ Classify a capture end to end:
 - `scripts/pcap_to_flows.py` — pcap to CICFlowMeter CSV
 - `scripts/predict_flows.py` — classify a flow CSV with the saved model
 - `scripts/build_notebook.py` — regenerate the notebook
+- `notes.md` — gotchas (cicflowmeter/scapy workarounds, dataset quirks)
 
 The raw dataset (~77 MB) is not committed; drop the CIC-IDS-2017 CSV in `dataset/`
 to retrain.
+
+The saved model in `output/models/` and the preprocessed data carry into lab 3
+(same data, more classifiers) and lab 4 (same pipeline, live).

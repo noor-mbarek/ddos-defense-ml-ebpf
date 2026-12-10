@@ -10,6 +10,9 @@ A normal-vs-malicious classifier runs in user space; detected sources are droppe
 at the kernel with `xdp-filter`. A web dashboard shows the live flows and controls
 the XDP filter.
 
+This ties the two earlier labs together: the classifier and flow pipeline come
+from lab 2, and the kernel-side XDP blocking from lab 3.
+
 ## Requirements
 
 A Linux host with a recent kernel (for eBPF/XDP), Docker and Python 3. Packet
