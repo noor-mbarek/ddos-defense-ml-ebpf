@@ -1,0 +1,39 @@
+$ ping before blocking
+3 packets transmitted, 3 received, 0% packet loss, time 2041ms
+rtt min/avg/max/mdev = 0.035/0.036/0.037/0.000 ms
+$ bpftool map show
+12: hash  name blocklist  flags 0x0
+13: percpu_array  name counters  flags 0x0
+$ block 10.0.0.2
+added
+$ ping after blocking
+3 packets transmitted, 0 received, 100% packet loss, time 2041ms
+
+$ blocklist dump
+[{
+        "key": 33554442,
+        "value": 3
+    }
+]
+$ counters dump
+[{
+        "key": 0,
+        "values": [{
+                "cpu": 0,
+                "value": 4
+            }
+        ]
+    },{
+        "key": 1,
+        "values": [{
+                "cpu": 0,
+                "value": 3
+            }
+        ]
+    }
+]
+$ unblock
+removed
+$ ping after unblocking
+2 packets transmitted, 2 received, 0% packet loss, time 1008ms
+rtt min/avg/max/mdev = 0.025/0.030/0.036/0.005 ms

@@ -1,0 +1,35 @@
+$ xdp-filter load
+$ ping (no rules)
+2 packets transmitted, 2 received, 0% packet loss, time 1020ms
+$ xdp-filter ip 10.0.0.2 -m src  (deny list rule)
+$ ping (rule active)
+2 packets transmitted, 0 received, 100% packet loss, time 1015ms
+$ xdp-filter status
+CURRENT XDP-FILTER STATUS:
+
+Aggregate per-action statistics:
+  XDP_ABORTED                                   0 pkts           0 KiB
+  XDP_DROP                                      2 pkts           0 KiB
+  XDP_PASS                                      2 pkts           0 KiB
+
+Loaded on interfaces:
+                                           Enabled features
+xdpfilt_alw_all
+  vt0 (skb mode)                           tcp,udp,ipv6,ipv4,ethernet,allow
+
+Filtered ports:
+                                           Mode             Hit counter
+
+Filtered IP addresses:
+                                           Mode             Hit counter
+  10.0.0.2                                 src              2
+
+Filtered MAC addresses:
+                                           Mode             Hit counter
+
+$ xdp-loader status vt0
+Interface        Prio  Program name      Mode     ID   Tag               Chain actions
+--------------------------------------------------------------------------------------
+vt0                    xdpfilt_alw_all   skb      51   8c18baf7e8ee1d20 
+
+$ xdp-filter unload
