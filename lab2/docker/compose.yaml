@@ -1,0 +1,10 @@
+services:
+  lab2:
+    build: .
+    image: lab2-ml:latest
+    container_name: lab2
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - ..:/work
+    working_dir: /work
